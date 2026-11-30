@@ -613,8 +613,8 @@ async function main() {
                 "Content-Type": "application/json"
             },
             body: JSON.stringify({
-                title: "Learning JavaScript",
-                body: "Learning HTTP and fetch API",
+                title: "MY first JS API Request",
+                body: "I am learning JavaScript HTTP and fetch API",
                 userId: 1
             })
         }
