@@ -567,7 +567,7 @@ async function getUser(userId) {
         console.log("Fetching user...")
 
         const response = await fetch(
-            `http://jsonplaceholder.typicode.com/users/${userId}`
+            `https://jsonplaceholder.typicode.com/users/${userId}`
         );
 
         // Reading the response with response.json()
