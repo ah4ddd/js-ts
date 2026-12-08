@@ -46,3 +46,8 @@ async function askUser() {
 askUser();
 
 // V8 executes JavaScript. Node.js provides the surrounding runtime environment.
+
+// V8 executes JavaScript.
+// Node.js provides the runtime APIs.
+// libuv provides important asynchronous infrastructure.
+// The operating system performs the underlying system operations.
