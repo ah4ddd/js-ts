@@ -45,3 +45,4 @@ async function askUser() {
 
 askUser();
 
+// V8 executes JavaScript. Node.js provides the surrounding runtime environment.
