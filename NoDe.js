@@ -38,3 +38,23 @@ import os from "node:os";
 import { readFile, writeFile } from "node:fs/promises";
 // This imports an external package installed through npm.
 import axios from "axios";
+
+// The filesystem (fs)
+// What is the filesystem?
+// Your computer stores information in files and directories.
+
+// JavaScript running in a browser doesn't have unrestricted access
+//  to your computer's filesystem.
+// But Node.js does provide filesystem APIs.
+
+// This tells Node.js to decode the file contents
+// into a readable JavaScript string.
+const data = await readFile("notes.txt", "utf8");
+
+console.log(data);
+
+const content = "Learning Node.js is fun!";
+
+await writeFile("output.txt", content, "utf-8");
+
+console.log("File created successfully!")

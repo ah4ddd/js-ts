@@ -1,0 +1,5 @@
+Node is just C++.
+And libuv does the heavy lifting.
+I am learning Node.js.
+I am learning filesystem operations.
+I am building real applications.
