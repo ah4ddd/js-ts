@@ -30,3 +30,11 @@ console.log(__filename);
 console.log(__dirname);
 
 // Node.js built-in modules
+// A module is a reusable piece of code that provides functionality
+// you can import into your application.
+// The node: prefix explicitly identifies a Node.js built-in module.
+import os from "node:os";
+// You can also import specific functions
+import { readFile, writeFile } from "node:fs/promises";
+// This imports an external package installed through npm.
+import axios from "axios";
