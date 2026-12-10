@@ -99,3 +99,21 @@ await mkdir("testing", { recursive: true });
 const files = await readdir(".");
 
 console.log(files);
+
+// The path module
+
+// This is a relative path.
+// Relative paths are interpreted relative to process's current working
+// directory, not automatically relative to JavaScript file containing the code.
+
+// This distinction matters when your application is launched
+// from a different directory.
+// Node.js provides the path module to work with paths
+// safely across operating systems.
+const filePath = path.join("testing", "user.json");
+console.log(filePath);
+
+// An absolute path specifies the complete location.
+// A relative path is interpreted in relation to another directory.
+const absoluteFilePath = path.resolve(".");
+console.log(absoluteFilePath);
