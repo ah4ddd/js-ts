@@ -83,3 +83,11 @@ await appendFile(
 );
 
 console.log("Log updated!")
+
+// Reading JSON files
+const jsonReadData = await readFile("user.json", "utf8");
+const readUser = JSON.parse(jsonReadData);
+
+console.log(readUser.name);
+console.log(readUser.role);
+
