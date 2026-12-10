@@ -122,15 +122,34 @@ console.log(absoluteFilePath);
 // readline is a built-in Node.js module that provides an interface
 // for reading input from a readable stream, commonly the terminal.
 import { createInterface } from "node:readline/promises";
+// These represent the standard input and standard output
+// streams of the running process.
 import { stdin, stdout } from "node:process";
-
+// This creates the readline interface.
+// We're telling it:
+// - Read input from stdin.
+// - Display prompts through stdout.
 const rl = createInterface({
     input: stdin,
     output: stdout
 });
-
+// displays prompt and returns a Promise that fulfills with the user's response.
 const name = await rl.question("What is your name? ");
 
 console.log(`Hello, ${name}`);
 
 rl.close();
+
+// Accepting numerical input
+const rln = createInterface({
+    input: stdin,
+    output: stdout
+});
+
+const f = await rln.question("Enter first number: ");
+const s = await rln.question("Enter second number :");
+// Because readline returns strings.
+const result = Number(f) + Number(s);
+console.log("Result:", result);
+
+rln.close();
