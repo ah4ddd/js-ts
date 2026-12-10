@@ -38,6 +38,7 @@ import os from "node:os";
 import { readFile, writeFile } from "node:fs/promises";
 // This imports an external package installed through npm.
 import axios from "axios";
+import { appendFile } from "node:fs/promises";
 
 // The filesystem (fs)
 // What is the filesystem?
@@ -67,7 +68,18 @@ const user = {
     role: "developer"
 };
 
+// Because JSON is a text-based data format. We're converting the
+// JavaScript object into JSON text before writing it.
 const jsonData = JSON.stringify(user, null, 2);
 await writeFile("user.json", jsonData, "utf8");
 
 console.log("User saved!");
+
+// Appending data to files
+await appendFile(
+    "app.log",
+    "New user logged in.\n",
+    "utf8"
+);
+
+console.log("Log updated!")
