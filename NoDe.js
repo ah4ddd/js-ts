@@ -117,3 +117,20 @@ console.log(filePath);
 // A relative path is interpreted in relation to another directory.
 const absoluteFilePath = path.resolve(".");
 console.log(absoluteFilePath);
+
+// Terminal interaction with readline
+// readline is a built-in Node.js module that provides an interface
+// for reading input from a readable stream, commonly the terminal.
+import { createInterface } from "node:readline/promises";
+import { stdin, stdout } from "node:process";
+
+const rl = createInterface({
+    input: stdin,
+    output: stdout
+});
+
+const name = await rl.question("What is your name? ");
+
+console.log(`Hello, ${name}`);
+
+rl.close();
