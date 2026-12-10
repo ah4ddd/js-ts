@@ -54,7 +54,20 @@ const data = await readFile("notes.txt", "utf8");
 console.log(data);
 
 const content = "Learning Node.js is fun!";
-
+// After running the program, Node.js creates output.txt if it doesn't exist.
+// If it already exists, writeFile() normally replaces its contents.
 await writeFile("output.txt", content, "utf-8");
 
 console.log("File created successfully!")
+
+// Writing JSON to a file
+const user = {
+    id: 1,
+    name: "Ahad",
+    role: "developer"
+};
+
+const jsonData = JSON.stringify(user, null, 2);
+await writeFile("user.json", jsonData, "utf8");
+
+console.log("User saved!");
