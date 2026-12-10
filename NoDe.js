@@ -91,3 +91,11 @@ const readUser = JSON.parse(jsonReadData);
 console.log(readUser.name);
 console.log(readUser.role);
 
+// Creating and reading directories
+import { mkdir, readdir } from "node:fs/promises";
+// The recursive: true option also allows Node.js to
+// create missing parent directories.
+await mkdir("testing", { recursive: true });
+const files = await readdir(".");
+
+console.log(files);
