@@ -153,3 +153,22 @@ const result = Number(f) + Number(s);
 console.log("Result:", result);
 
 rln.close();
+
+// Asking multiple questions
+const rlmq = createInterface({
+    input: stdin,
+    output: stdout
+});
+
+try {
+    const name = await rlmq.question("Name: ");
+    const age = await rlmq.question("Age: ");
+    const profession = await rlmq.question("Profession: ");
+
+    console.log("--- User Profile ---");
+    console.log("Name:", name);
+    console.log("Age:", age);
+    console.log("Profession:", profession);
+} finally {
+    rlmq.close();
+}
