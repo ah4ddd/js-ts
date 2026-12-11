@@ -215,3 +215,15 @@ server.listen(3000, () => {
     console.log("Server running on port 3000");
 });
 
+// Buffers and how Node handles data
+// Node.js provides a Buffer class for working with sequences of bytes.
+// For ordinary text files, using "utf8" is convenient.
+// For binary data, you generally work with the Buffer directly.
+const buffer = Buffer.from("Hello");
+
+console.log(buffer);
+console.log(buffer.toString())
+
+// Node.js module systems
+// CommonJS versus ES modules
+// Currently using ES
