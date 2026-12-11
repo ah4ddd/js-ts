@@ -172,3 +172,46 @@ try {
 } finally {
     rlmq.close();
 }
+
+// Process arguments and environment variables
+// Arguments you provide start at index 2
+console.log(process.argv);
+
+const film = process.argv[2];
+const rating = process.argv[3];
+
+console.log(`Film: ${film}`);
+console.log(`Rating: ${rating}`);
+
+console.log("Port:", process.env.PORT);
+
+// A few more built-in modules
+
+// The os module
+// The os module provides operating-system information.
+
+console.log("Platform:", os.platform());
+console.log("Architecture:", os.arch());
+console.log("CPU cores:", os.cpus().length);
+console.log("Free memory:", os.freemem());
+console.log("Total memory:", os.totalmem());
+console.log("Home directory:", os.homedir());
+
+// The http module
+// Node.js built-in http module that allows you to create HTTP servers.
+// A client that sends HTTP requests using fetch().
+// A server that receives HTTP requests using its HTTP APIs.
+import { createServer } from "node:http";
+
+const server = createServer((req, res) => {
+    res.writeHead(200, {
+        "Content-Type": "text/plain"
+    });
+
+    res.end("Hello from my Node.js server!");
+});
+
+server.listen(3000, () => {
+    console.log("Server running on port 3000");
+});
+
