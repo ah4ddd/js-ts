@@ -222,7 +222,7 @@ server.listen(3000, () => {
 const buffer = Buffer.from("Hello");
 
 console.log(buffer);
-console.log(buffer.toString())
+console.log(buffer.toString());
 
 // Node.js module systems
 // CommonJS versus ES modules
