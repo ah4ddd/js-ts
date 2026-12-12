@@ -1,3 +1,5 @@
+// Lesson 25 - Node JS
+
 // V8 executes JavaScript. Node.js provides the surrounding runtime environment.
 
 // V8 executes JavaScript.
@@ -227,3 +229,31 @@ console.log(buffer.toString());
 // Node.js module systems
 // CommonJS versus ES modules
 // Currently using ES
+
+/*
+Lesson 25 — Reference sheet
+
+Concept	Remember
+Runtime	Environment that executes code and provides APIs
+Node.js	JavaScript runtime outside the browser
+V8	JavaScript engine
+libuv	Event loop and asynchronous I/O infrastructure
+process	Information and control for current process
+process.cwd()	Current working directory
+process.argv	Command-line arguments
+process.env	Environment variables
+fs	Filesystem module
+readFile()	Read a file
+writeFile()	Create or overwrite a file
+appendFile()	Append to a file
+mkdir()	Create a directory
+readdir()	Read directory contents
+path	Work with file paths
+readline	Accept terminal input
+stdin	Standard input
+stdout	Standard output
+stderr	Standard error
+Buffer	Work with binary data
+http	Create HTTP servers
+os	Access operating system information
+*/
