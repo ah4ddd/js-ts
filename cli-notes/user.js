@@ -8,7 +8,7 @@ const rl = createInterface({
 
 try {
     const name = await rl.question("Name: ");
-    const age = await rl.question("Age: ");
+    const age = Number(await rl.question("Age: "));
     const profession = await rl.question("Profession: ");
 
     console.log();
