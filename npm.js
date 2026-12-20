@@ -49,3 +49,9 @@ application.listen(3000);
 // its dependencies, and npm resolves and installs them too.
 // You generally don't need to manually install every transitive dependency.
 // npm handles that dependency tree.
+
+// Why does this matter?
+// Because one package can depend on dozens of other packages,
+// and those packages can depend on even more packages.
+// Your project might directly depend on 10 packages but end up
+// with hundreds of installed packages. That's normal.
