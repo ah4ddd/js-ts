@@ -123,4 +123,13 @@ Treat it as generated installation output, not as your application's source code
 Should you upload node_modules to GitHub?
 No. Almost never.
 This is where .gitignore comes in.
+
+There are several reasons:
+- It can contain thousands of files.
+- It can make your repository unnecessarily large.
+- It can contain platform-specific installation artifacts.
+- It can be recreated from the dependency manifests.
+Instead, create a .gitignore file:
+node_modules/
+.env
 */
