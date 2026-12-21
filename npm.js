@@ -150,3 +150,48 @@ you need to remove it from Git's index separately.
 // This is the fundamental idea:
 // Commit the instructions and dependency information,
 // not the installed dependency directory.
+
+// package-lock.json — the most important mystery
+// When you install packages, npm generates or updates: package-lock.json
+
+// It is called a lockfile because it records the resolved dependency
+// tree and exact package versions used for that installation.
+
+/* The problem without a lockfile
+Imagine you install Express today.
+
+Your package.json contains:
+{
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
+
+
+Notice the caret ^.
+
+It does not necessarily mean exactly version 5.1.0.
+
+It allows npm to resolve a compatible newer version under the semver rules we'll discuss shortly.
+
+Suppose today npm installs:
+express 5.1.0
+
+
+But a month later, another developer clones your project and installs dependencies.
+
+A newer compatible version might now be available:
+express 5.2.0
+
+
+That means two developers could install different versions while using the same package.json.
+
+Different package versions can behave differently.
+
+That creates problems:
+- One developer encounters a bug the other cannot reproduce.
+- Tests pass on one machine but fail on another.
+- A production deployment behaves differently from development.
+- A package update introduces an unexpected regression.
+We need a more precise record.*/
+
