@@ -72,3 +72,25 @@ application.listen(3000);
 
 // But if your production system actually executes TypeScript
 // through a runtime tool, its classification can differ.
+
+// What happens when you install a package?
+// Now let's get to the command you've probably used dozens of times:
+// npm install express
+
+// What actually happens?
+/* Several things.
+1. npm identifies your current project.
+2. It contacts the configured npm Registry.
+3. It resolves a compatible version of Express.
+4. It checks which other packages Express needs.
+5. It resolves those dependencies.
+6. It downloads the required package files.
+7. It installs them into node_modules.
+8. It updates package.json.
+9. It updates package-lock.json.
+
+Three important things were created or changed:
+- node_modules/
+- package.json
+- package-lock.json */
+
