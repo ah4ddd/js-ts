@@ -132,4 +132,21 @@ There are several reasons:
 Instead, create a .gitignore file:
 node_modules/
 .env
+.env.*
+!.env.example
+dist/
+coverage/
+
+Important: .gitignore does not remove files already tracked by Git.
+If node_modules was already committed,
+you need to remove it from Git's index separately.
 */
+
+// Then how does another developer get the packages?
+// This is where package.json and package-lock.json become essential.
+// They clone your repository and run: npm install
+//npm reconstructs the required dependency installation.
+// They don't need your original node_modules directory.
+// This is the fundamental idea:
+// Commit the instructions and dependency information,
+// not the installed dependency directory.
