@@ -94,3 +94,33 @@ Three important things were created or changed:
 - package.json
 - package-lock.json */
 
+// What the hell is node_modules?
+// node_modules is where npm installs your project's packages.
+// When you write: import express from "express";
+// Node.js uses its module-resolution system to
+// locate the installed Express package.
+// One normal location it checks is your project's node_modules.
+
+// Why does it contain so many folders?
+// Because dependencies have their own dependencies.
+// You install Express.
+// Express needs other packages.
+// Those packages might need more packages.
+// npm installs the required dependency tree.
+// That's why even a tiny application can have a surprisingly
+// large node_modules folder.
+
+/*
+Should you manually edit node_modules?
+Generally, no.
+Don't manually modify package files inside it.
+Why?
+Because npm manages that directory.
+If you change a file inside node_modules, the modification
+may disappear the next time the package is reinstalled.
+Treat it as generated installation output, not as your application's source code.
+
+Should you upload node_modules to GitHub?
+No. Almost never.
+This is where .gitignore comes in.
+*/
