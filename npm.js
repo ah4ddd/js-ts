@@ -55,3 +55,20 @@ application.listen(3000);
 // and those packages can depend on even more packages.
 // Your project might directly depend on 10 packages but end up
 // with hundreds of installed packages. That's normal.
+
+// Dependencies vs devDependencies
+
+// dependencies -> These are packages required by your application at runtime.
+// npm install express or npm i express
+// npm adds the package to dependencies in your package.json.
+
+// devDependencies -> These are packages needed for development workflows.
+// npm install nodemon --save-dev or npm i nodemon -D
+// Both commands install Nodemon as a development dependency.
+
+// One subtlety: classification depends on how a package is used.
+// For example, TypeScript is generally a devDependency when
+// you're compiling TypeScript into JavaScript before deployment.
+
+// But if your production system actually executes TypeScript
+// through a runtime tool, its classification can differ.
