@@ -193,5 +193,31 @@ That creates problems:
 - Tests pass on one machine but fail on another.
 - A production deployment behaves differently from development.
 - A package update introduces an unexpected regression.
-We need a more precise record.*/
+We need a more precise record.
 
+Enter package-lock.json
+The lockfile records the exact resolved versions of packages
+and the dependency tree npm installed.
+
+The integrity field is particularly interesting.
+It helps npm verify that downloaded package content matches the expected integrity value.
+
+Should package-lock.json be committed to GitHub?
+Yes. Absolutely.
+
+For an application, commit both:
+- package.json
+- package-lock.json
+And ignore:
+
+- node_modules/
+
+This gives other developers a reproducible dependency installation.
+*/
+
+// package.json vs package-lock.json
+// package.json -> Dependency declaration
+// Describes what your project needs and the acceptable version ranges.
+
+// package-lock.json -> Resolved dependency record
+// Records the exact versions npm resolved, including transitive dependencies.
