@@ -246,3 +246,15 @@ This gives other developers a reproducible dependency installation.
 // Important: SemVer communicates the package author's compatibility
 // expectations. It is not a mathematical guarantee that
 // a release contains no bugs or breaking behavior.
+
+// What do ^ and ~ actually mean?
+
+// What does ^ mean? -> ^5.1.0
+// It generally allows compatible updates without changing
+// the leftmost non-zero version component.
+// The caret allows minor and patch updates within major version 5.
+
+// Now consider the tilde: ~5.1.0
+// This generally allows patch updates within the same minor version.
+// caret behavior has special rules for 0.x versions because
+// zero-major releases are treated as unstable under SemVer conventions.
