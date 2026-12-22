@@ -369,3 +369,30 @@ Local installations let each project control its own tool version.*/
 // Use global installation when a tool is genuinely
 // intended to be available system-wide.
 // can inspect globally installed packages with: npm list -g --depth=0
+
+/*
+How npm finds executable commands
+There's another useful detail behind commands such as:
+npm run dev
+
+When npm installs a package that provides command-line executables,
+it can place links to those executables in: node_modules/.bin/
+
+For example, a local installation of Nodemon may provide:
+node_modules/.bin/nodemon
+
+When you execute an npm script, npm adds the local
+node_modules/.bin directory to the script's PATH.
+
+That's why this works:
+{
+  "scripts": {
+    "dev": "nodemon app.js"
+  }
+}
+
+You don't need to write: ./node_modules/.bin/nodemon app.js
+
+npm handles the local executable lookup for scripts.
+This is one reason local development tools work without global installation.
+*/
