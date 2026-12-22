@@ -396,3 +396,108 @@ You don't need to write: ./node_modules/.bin/nodemon app.js
 npm handles the local executable lookup for scripts.
 This is one reason local development tools work without global installation.
 */
+
+/*How to manage dependencies in a real project
+Now let's combine everything.
+
+Imagine you're building a backend project called:
+finance-api/
+
+
+Your application needs:
+- Express for HTTP routing.
+- pg for PostgreSQL.
+- dotenv for environment configuration.
+- Nodemon for development.
+- ESLint for code quality.
+You create your project:
+mkdir finance-api
+cd finance-api
+npm init -y
+
+
+Configure the project for ES modules:
+npm pkg set type=module
+
+
+Install runtime dependencies:
+npm install express pg dotenv
+
+
+Install development dependencies:
+npm install --save-dev nodemon eslint
+
+
+Add scripts:
+npm pkg set scripts.start="node app.js"
+npm pkg set scripts.dev="nodemon app.js"
+
+
+Your package.json will contain something conceptually similar to:
+{
+  "name": "finance-api",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.0.0",
+    "express": "^5.0.0",
+    "pg": "^8.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "nodemon": "^3.0.0"
+  }
+}
+
+
+These versions are illustrative. Your actual installed versions will depend on what npm resolves at the time.
+
+Your project might now look like:
+finance-api/
+│
+├── node_modules/
+│
+├── src/
+│   └── app.js
+│
+├── .env
+├── .gitignore
+├── package.json
+└── package-lock.json
+
+
+A .gitignore:
+node_modules/
+.env
+dist/
+coverage/
+
+
+Your workflow:
+npm run dev
+
+
+Develop your application.
+
+When you're ready to run it normally:
+npm start
+
+
+When you want to inspect dependencies:
+npm list --depth=0
+
+
+When you want to see outdated packages:
+npm outdated
+
+
+When you want to install a clean copy of the project after cloning it:
+npm ci
+
+
+That's a realistic basic dependency-management workflow. */
+
