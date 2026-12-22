@@ -258,3 +258,43 @@ This gives other developers a reproducible dependency installation.
 // This generally allows patch updates within the same minor version.
 // caret behavior has special rules for 0.x versions because
 // zero-major releases are treated as unstable under SemVer conventions.
+
+// Installing, removing and updating packages
+// Install a dependency -> npm install express
+// Shorthand: npm i express
+
+// Install a development dependency-> npm install nodemon --save-dev
+// Shorthand: npm i nodemon -D
+// Adds Nodemon to devDependencies.
+
+// Install a specific version -> npm install express@5.1.0
+// You explicitly request version 5.1.0.
+
+// Remove a package -> npm uninstall express
+// This removes the package from the project's dependencies
+// and updates the relevant installation records.
+// Shorthand: npm un express
+
+// Update packages -> npm update
+// Updates installed packages within the version ranges declared
+// in package.json, subject to npm's dependency-resolution rules.
+// For example, if you have: "express": "^5.1.0"
+// npm can update to a compatible version within the range.
+// It won't automatically change your declared dependency
+// range to a new major version.
+
+// Update a specific package -> npm update express
+// Check outdated packages -> npm outdated
+// This command is useful.
+// It shows information such as:
+// - Current installed version.
+// - Version requested by your package manifest.
+// - Latest available version.
+
+// View installed packages -> npm list
+// This displays the dependency tree.
+
+// View available information about a package -> npm view express
+// You can inspect specific metadata too: npm view express version
+// Or: npm view express versions
+// These commands help you investigate packages before installing them.
