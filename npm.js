@@ -355,3 +355,17 @@ project/
 └── package-lock.json */
 // This is the normal choice for project dependencies and development tools.
 
+// Global installation -> npm install -g typescript
+// Installs the package globally so its command-line executable
+// can be available across projects.
+// Global packages are useful for certain command-line tools,
+// but they can create version inconsistencies.
+/* For example:
+- Project A expects TypeScript version 5.
+- Project B expects TypeScript version 6.
+- Your global installation has only one active version.
+Local installations let each project control its own tool version.*/
+// Practical rule: Prefer local installation for project tooling.
+// Use global installation when a tool is genuinely
+// intended to be available system-wide.
+// can inspect globally installed packages with: npm list -g --depth=0
