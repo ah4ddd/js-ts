@@ -298,3 +298,44 @@ This gives other developers a reproducible dependency installation.
 // You can inspect specific metadata too: npm view express version
 // Or: npm view express versions
 // These commands help you investigate packages before installing them.
+
+/* npm scripts — making your own project commands
+This is one of npm's most useful features.
+
+Remember this part of package.json?
+{
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
+
+You can define your own commands.
+
+Suppose your project looks like this:
+my-backend/
+│
+├── app.js
+├── package.json
+└── node_modules/
+
+You currently start your application using:
+node app.js
+
+Instead, you can define a script:
+{
+  "scripts": {
+    "start": "node app.js"
+  }
+}
+
+Now run: npm run start
+Your application starts.
+
+There is a small convenience here.
+
+The start and test scripts have special shorthand:
+npm start
+npm test
+
+Most custom scripts use:
+npm run <script-name> */
