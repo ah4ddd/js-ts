@@ -221,3 +221,28 @@ This gives other developers a reproducible dependency installation.
 
 // package-lock.json -> Resolved dependency record
 // Records the exact versions npm resolved, including transitive dependencies.
+
+// Semantic Versioning — understanding package versions
+// 1.2.3 -> This convention is called Semantic Versioning, usually SemVer
+// MAJOR.MINOR.PATCH
+
+// PATCH — third number -> 4.7.2 → 4.7.3
+// A patch release typically contains backward-compatible bug fixes.
+// The developer fixes a bug without intentionally changing
+// the existing public API in a breaking way.
+
+// MINOR — second number -> 4.7.2 → 4.8.0
+// A minor release typically introduces new functionality
+// while maintaining backward compatibility.
+// For example, a library adds a new method without breaking existing methods.
+
+// MAJOR — first number -> 4.7.2 → 5.0.0
+// A major release indicates potentially breaking changes.
+// Maybe a function's arguments change.
+// Maybe an old API is removed.
+// Maybe configuration must be rewritten.
+// Your existing application might need code changes to work with
+// the new major version.
+// Important: SemVer communicates the package author's compatibility
+// expectations. It is not a mathematical guarantee that
+// a release contains no bugs or breaking behavior.
