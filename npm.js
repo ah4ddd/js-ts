@@ -501,3 +501,46 @@ npm ci
 
 That's a realistic basic dependency-management workflow. */
 
+
+/*
+What happens when someone clones your project?
+This is worth understanding as a complete sequence.
+
+Imagine you've pushed your project to GitHub.
+
+Your repository contains:
+finance-api/
+│
+├── src/
+├── .gitignore
+├── package.json
+└── package-lock.json
+
+
+It does not contain node_modules.
+
+Another developer clones it:
+git clone <repository-url>
+
+
+Enters the project:
+cd finance-api
+
+
+Installs dependencies:
+npm ci
+
+
+npm reads the manifests and reconstructs the dependency installation.
+
+Now the developer can run:
+npm run dev
+
+
+This is how Node.js projects become portable across developers' machines.
+
+One important caveat: they still need compatible versions of Node.js and npm, any required environment variables, and access to required external services such as a database.
+
+Package management doesn't magically configure the entire deployment environment.
+*/
+
