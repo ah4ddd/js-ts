@@ -339,3 +339,19 @@ npm test
 
 Most custom scripts use:
 npm run <script-name> */
+
+// Local vs global package installation
+// You may encounter these two commands: npm install typescript
+// And: npm install -g typescript
+// What's the difference?
+
+// Local installation -> npm install typescript
+// Installs TypeScript into the current project.
+/* Usually:
+project/
+├── node_modules/
+│   └── typescript/
+├── package.json
+└── package-lock.json */
+// This is the normal choice for project dependencies and development tools.
+
