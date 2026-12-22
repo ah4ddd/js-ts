@@ -544,3 +544,149 @@ One important caveat: they still need compatible versions of Node.js and npm, an
 Package management doesn't magically configure the entire deployment environment.
 */
 
+/*
+A few concepts worth knowing before you work professionally
+These aren't all equally important for your immediate learning, but they will help you understand real projects.
+A. Peer dependencies
+Sometimes a package expects another package to be provided by the project using it.
+
+For example, a React component library might expect the host application to provide React.
+
+That relationship can be declared using peerDependencies.
+
+A simplified example:
+{
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  }
+}
+
+
+This tells consumers that their project must provide a compatible React version.
+
+A peer dependency is not quite the same as an ordinary dependency: it expresses compatibility with a package supplied by the consuming project.
+B. Optional dependencies
+Some packages can declare optional dependencies.
+
+They may improve functionality but aren't strictly required for the main package to operate.
+
+These are listed under:
+{
+  "optionalDependencies": {
+    "some-package": "^1.0.0"
+  }
+}
+
+
+npm may continue installation even if an optional dependency cannot be installed.
+C. npm audit
+Third-party packages can have security vulnerabilities.
+
+Run:
+npm audit
+
+
+npm checks your dependency tree against known vulnerability information.
+
+You can also run:
+npm audit fix
+
+
+This attempts to apply compatible updates that address reported vulnerabilities.
+
+But don't blindly run:
+npm audit fix --force
+
+
+The --force option can allow changes outside your declared version ranges, including potentially breaking updates.
+
+Review the proposed changes and test the application.
+D. npx and npm exec
+You may encounter:
+npx some-tool
+
+
+Modern npm also provides:
+npm exec -- some-tool
+
+
+These allow you to execute package-provided commands without necessarily installing a global executable.
+
+For example:
+npx create-vite@latest
+
+
+This runs the specified package's CLI tool.
+
+Don't confuse npx with a package manager that replaces npm. It is a command execution tool associated with npm.
+E. npm config
+npm has configuration settings.
+
+You can inspect the registry:
+npm config get registry
+
+
+The default public registry is:
+https://registry.npmjs.org/
+
+
+You can also inspect other configuration values:
+npm config list
+
+
+This becomes relevant when working with private registries, corporate environments, proxies, and authentication.
+F. Package security
+A package is third-party code.
+
+Installing it means you're bringing external code into your project.
+
+Before installing random packages:
+- Check whether the package is maintained.
+- Check its documentation.
+- Check its download and usage history.
+- Check for suspicious or unnecessary dependencies.
+- Review its permissions and behavior where relevant.
+- Be careful with install scripts and packages from unknown publishers.
+Don't install a package just because a tutorial tells you to.
+
+A mature developer understands what they're adding to their dependency tree.
+18. The package-management mental model
+Let's connect all these concepts.
+Your Node.js project
+package.json
+
+Declares project metadata, scripts, and dependency requirements.
+
+package-lock.json
+
+Records the exact dependency resolution and package tree.
+
+node_modules/
+
+Contains the installed package files.
+
+.gitignore
+
+Prevents generated or sensitive files from being committed.
+
+npm scripts
+
+Provide consistent commands for running, testing, building, and maintaining the project.
+
+
+And the commands:
+What you want	Command
+Initialize a project	npm init -y
+Install a package	npm install express
+Install dev dependency	npm install -D nodemon
+Install exact version	npm install express@5.1.0
+Remove package	npm uninstall express
+Update dependencies	npm update
+Check outdated packages	npm outdated
+List installed packages	npm list --depth=0
+Clean installation	npm ci
+Run script	npm run dev
+Inspect package information	npm view express
+Security audit	npm audit
+Execute package command	npx <package>
+*/
