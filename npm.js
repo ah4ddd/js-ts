@@ -145,7 +145,7 @@ you need to remove it from Git's index separately.
 // Then how does another developer get the packages?
 // This is where package.json and package-lock.json become essential.
 // They clone your repository and run: npm install
-//npm reconstructs the required dependency installation.
+// npm reconstructs the required dependency installation.
 // They don't need your original node_modules directory.
 // This is the fundamental idea:
 // Commit the instructions and dependency information,
@@ -172,7 +172,8 @@ Notice the caret ^.
 
 It does not necessarily mean exactly version 5.1.0.
 
-It allows npm to resolve a compatible newer version under the semver rules we'll discuss shortly.
+It allows npm to resolve a compatible newer version under the
+semver rules we'll discuss shortly.
 
 Suppose today npm installs:
 express 5.1.0
