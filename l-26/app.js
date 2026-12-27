@@ -2,6 +2,9 @@ import axios from "axios";
 
 async function getUser() {
     try {
+        // axios.get() makes an HTTP GET request. Axios returns a response
+        // object, and response.data contains the actual
+        // JSON returned by the API.
         const response = await axios.get(
             "https://jsonplaceholder.typicode.com/users/1"
         );
