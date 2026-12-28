@@ -1,0 +1,19 @@
+{
+    "name": "typescript",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "dev": "npx tsc --noEmit TypeScript.ts && npx tsx TypeScript.ts"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "devDependencies": {
+        "@types/node": "^26.6.12",
+        "tsx": "^4.23.16",
+        "typescript": "^7.1.2"
+    }
+}
