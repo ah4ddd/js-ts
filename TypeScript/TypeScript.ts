@@ -37,3 +37,22 @@ console.log(calculateTotal(100, 5));
 // It cannot guarantee that your business logic is correct,
 // that your API is available, or that your database contains valid data.
 // It catches a particular category of mistakes: type-related mistakes.
+
+// JavaScript vs TypeScript: Dynamic vs Static typing
+// JavaScript is dynamically typed.
+// TypeScript uses static type checking.
+// TypeScript checks this during development and compilation,
+// rather than waiting for the JavaScript application to execute.
+
+/* A subtle but important point
+TypeScript's type system does not normally exist in the generated JavaScript.
+
+For example: let age: number = 22;
+
+Compiles to something equivalent to: let age = 22;
+
+The : number annotation disappears.
+
+This means TypeScript's type checks are not automatically running inside your production application.
+
+We'll explore this distinction more when we get to compilation and runtime validation.*/
