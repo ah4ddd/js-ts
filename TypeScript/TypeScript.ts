@@ -81,4 +81,42 @@ JavaScript
 >
 JavaScript runtime
 Node.js
-V8 executes the JavaScript*/
+V8 executes the JavaScript
+
+Node.js executes JavaScript using V8.
+TypeScript doesn't replace that.
+
+Your TypeScript code is generally transformed into JavaScript first
+and Node.js executes the resulting JavaScript.
+
+There are tools that can execute or transform TypeScript more directly
+during development, but the underlying distinction remains important.
+
+What is tsc?
+tsc stands for TypeScript Compiler.
+
+It's the official compiler provided by the TypeScript package.
+We'll install and use it shortly.
+*/
+
+/*Type inference — TypeScript can figure out types automatically
+Here's where TypeScript becomes interesting.
+You don't always have to specify types manually.
+
+Consider:
+let age = 22;
+
+What type do you think TypeScript assigns to age?
+It infers:
+let age: number = 22;
+
+You didn't explicitly write : number.
+
+TypeScript examined the initial value and inferred the type.
+This is called type inference.
+
+Another example:
+let username = "Ahad";
+let isStudent = true;
+let balance = 15000;*/
+
