@@ -56,3 +56,29 @@ The : number annotation disappears.
 This means TypeScript's type checks are not automatically running inside your production application.
 
 We'll explore this distinction more when we get to compilation and runtime validation.*/
+
+/*TypeScript is compiled into JavaScript
+Now let's understand the actual architecture.
+
+You write TypeScript:
+const username: string = "Ahad";
+console.log(username);
+
+The TypeScript compiler checks your code and transforms it into JavaScript.
+
+Conceptually:
+Your source code
+app.ts
+TypeScript
+>
+TypeScript compiler
+tsc
+Type checking + JavaScript output
+>
+Generated JavaScript
+app.js
+JavaScript
+>
+JavaScript runtime
+Node.js
+V8 executes the JavaScript*/
