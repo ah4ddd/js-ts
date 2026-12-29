@@ -27,3 +27,13 @@ function calculateTotal(price: number, quantity: number): number {
 }
 
 console.log(calculateTotal(100, 5));
+
+// TypeScript = JavaScript + static type checking + additional language features.
+// One important distinction: TypeScript is not a replacement runtime for
+// JavaScript. It is a programming language that builds on
+// JavaScript and is generally compiled into JavaScript.
+// But don't misunderstand this.
+// TypeScript does not eliminate bugs.
+// It cannot guarantee that your business logic is correct,
+// that your API is available, or that your database contains valid data.
+// It catches a particular category of mistakes: type-related mistakes.
