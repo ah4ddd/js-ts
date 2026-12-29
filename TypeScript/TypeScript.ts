@@ -136,3 +136,28 @@ const users: string[] = [];
 Here, the annotation is useful because an empty array alone might not communicate the intended element type clearly enough for the design you want.
 
 Don't confuse TypeScript with a language where you must annotate every single variable.*/
+
+// Basic types
+let user: string = "Sia";
+let message: string = "Hello, TypeScript!";
+
+let price: number = 199.99;
+let temperature: number = -5;
+
+let isLoggedIn: boolean = true;
+let isAdmin: boolean = false;
+
+let result: undefined = undefined;
+let emptyValue: null = null;
+
+// any essentially disables normal type checking for that value.
+let value: any = 100;
+value = "Hello";
+value = true;
+
+// You can assign different types to it
+// But you cannot freely use it as if TypeScript knows its type.
+let greet: unknown = "Hello";
+value = 100;
+
+
