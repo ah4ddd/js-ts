@@ -118,5 +118,12 @@ This is called type inference.
 Another example:
 let username = "Ahad";
 let isStudent = true;
-let balance = 15000;*/
+let balance = 15000;
+
+Both are valid.
+When should you use inference?
+Use inference when TypeScript can clearly determine the intended type.
+
+Use explicit annotations when they improve clarity or
+define an important contract.*/
 
