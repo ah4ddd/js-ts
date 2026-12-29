@@ -160,4 +160,31 @@ value = true;
 let greet: unknown = "Hello";
 value = 100;
 
+// Arrays in TypeScript
+// In TypeScript, you can describe what kind of values an array should contain.
 
+// Syntax 1: Type followed by square brackets
+let scores: number[] = [90, 85, 75];
+scores.push(95);
+
+// Syntax 2: Generic array notation
+let names: Array<string> = ["Ahad", "John", "David"];
+console.log(names);
+
+// Arrays of objects
+// Now TypeScript knows that each element must follow the Product structure.
+type Product = {
+    name: string;
+    price: number;
+};
+
+const products: Product[] = [
+    {
+        name: "Laptop",
+        price: 60000
+    },
+    {
+        name: "Mouse",
+        price: 1500
+    }
+];
