@@ -188,3 +188,25 @@ const products: Product[] = [
         price: 1500
     }
 ];
+
+// Object types — where TypeScript gets seriously useful
+const user1: {
+    name: string;
+    age: number;
+    // optional
+    phone?: string;
+} = {
+    name: "Ahad",
+    age: 22
+};
+
+// Readonly properties -
+// What if you want to prevent reassignment of a particular property?
+// Readonly modifier prevents reassignment through that property in TypeScript.
+const user2: {
+    readonly id: number;
+    name: string;
+} = {
+    id: 101,
+    name: "Ahad"
+};
