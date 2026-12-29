@@ -125,5 +125,14 @@ When should you use inference?
 Use inference when TypeScript can clearly determine the intended type.
 
 Use explicit annotations when they improve clarity or
-define an important contract.*/
+define an important contract.
 
+For example:
+let age: number = 22;
+This is valid, but often redundant because TypeScript already knows 22 is a number.
+
+Compare:
+const users: string[] = [];
+Here, the annotation is useful because an empty array alone might not communicate the intended element type clearly enough for the design you want.
+
+Don't confuse TypeScript with a language where you must annotate every single variable.*/
