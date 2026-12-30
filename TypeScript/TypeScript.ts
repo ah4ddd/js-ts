@@ -364,3 +364,15 @@ Later, we'll learn tools and techniques such as:
 This matters enormously in backend development.
 
 TypeScript checks your assumptions about code. Runtime validation checks actual data.*/
+
+/*What is tsconfig.json?
+Think of it as the configuration file for your TypeScript project.
+
+Instead of repeatedly telling TypeScript how to check and compile your files through terminal commands, you define those settings in one place.
+
+For example:
+- Which TypeScript files belong to the project?
+- Which JavaScript version should the compiler target?
+- Should strict type-checking be enabled?
+- Where should compiled JavaScript files go?
+- Should JavaScript files be generated at all?*/
