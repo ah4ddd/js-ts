@@ -228,13 +228,26 @@ type User = {
     name: string;
     age: number;
     email: string;
+    isAdmin: boolean;
+    phone: number;
 };
 
 const user3: User = {
     name: "Yashi",
-    age: 22,
-    email: "yas@ex.com"
+    age: 25,
+    email: "yas@ex.com",
+    isAdmin: false,
+    phone: 888999
 };
+
+const user4: User = {
+    name: "Ahad",
+    age: 21,
+    email: "ahad@example.com",
+    isAdmin: true,
+    phone: 787890
+
+}
 
 // You can also use the alias in function parameters:
 function displayUser(user: User): void {
@@ -262,8 +275,8 @@ function sayHello(name: string): void {
 };
 
 // Return type: boolean
-function isAdult(age: number): boolean {
-    return age >= 18;
+function isKid(age: number): boolean {
+    return age <= 15;
 }
 
 // Optional parameters
@@ -376,3 +389,31 @@ For example:
 - Should strict type-checking be enabled?
 - Where should compiled JavaScript files go?
 - Should JavaScript files be generated at all?*/
+
+// Exercise 4 — Functions
+function calculateArea(width: number, height: number): number {
+    return width * height;
+}
+
+console.log(calculateArea(80, 90));
+
+function isAdult(age: number): boolean {
+    return age >= 18;
+}
+
+console.log(isAdult(21));
+
+function formatUser(user: User): string {
+    return `Hello ${user.name}, your email is ${user.email}`;
+};
+
+console.log(formatUser(user3));
+
+// Exercise 6 — Literal types
+type paymentStatus = "pending" | "completed" | "failed";
+
+function logPaymentStatus(status: paymentStatus): void {
+    console.log("Payment status:", status);
+}
+
+logPaymentStatus("pending");
