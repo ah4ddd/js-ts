@@ -278,3 +278,24 @@ function sayBye(name: string, age?: number): void {
 
 sayBye("Reem");
 sayBye("Eram", 19);
+
+// Default parameters
+function grt(name: string = "Guest"): void {
+    console.log(`Hello, ${name}`);
+}
+
+grt("Sia");
+grt();
+
+// Union types — a variable can accept multiple specific types
+let id: number | string = 103;
+id = "USER-103";
+
+// Type narrowing with unions
+function printId(id: number | string): void {
+    if (typeof id === "string") {
+        console.log(id.toLocaleUpperCase());
+    } else {
+        console.log(id.toFixed(2));
+    }
+}
