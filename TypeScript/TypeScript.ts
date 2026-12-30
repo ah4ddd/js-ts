@@ -236,3 +236,27 @@ const user3: User = {
     email: "yas@ex.com"
 };
 
+// You can also use the alias in function parameters:
+function displayUser(user: User): void {
+    console.log(user.name);
+    console.log(user.email);
+}
+
+displayUser(user3);
+
+// Function types
+function add(a: number, b: number): number {
+    return a + b;
+}
+
+console.log(add(10, 20));
+
+// Return type: void
+// What if a function doesn't return anything meaningful?
+// void indicates that the function's return value should
+// not be used as a meaningful result.
+// For a normal function body that doesn't return anything,
+// TypeScript can infer void too.
+function sayHello(name: string): void {
+    console.log(`Hello, ${name}`);
+};
