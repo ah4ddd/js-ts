@@ -313,3 +313,10 @@ console.log("Order Status:", orderStatus);
 orderStatus = "shipped";
 console.log("Order Status:", orderStatus);
 
+// Interfaces — another way to describe object structures
+// So what's the difference between type and interface?
+// Both can describe object structures.
+// For example, type aliases can represent unions
+// Interfaces are particularly useful for describing object
+// contracts and can be extended.
+
