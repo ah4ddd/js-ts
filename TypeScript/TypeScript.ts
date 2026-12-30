@@ -320,3 +320,47 @@ console.log("Order Status:", orderStatus);
 // Interfaces are particularly useful for describing object
 // contracts and can be extended.
 
+/*TypeScript is not runtime validation
+This distinction deserves its own section.
+
+Imagine you write:
+type User = {
+    name: string;
+    age: number;
+};
+
+Then:
+const user: User = {
+    name: "Ahad",
+    age: 22
+};
+
+TypeScript checks your code.
+
+But what happens when your backend receives JSON from an external API?
+const response = await fetch("https://example.com/user");
+
+const user = await response.json();
+
+Can TypeScript guarantee that the external server actually returned:
+{
+  "name": "Ahad",
+  "age": 22
+}
+
+No.
+
+The external response is runtime data. It might be malformed, incomplete, or completely different.
+
+TypeScript cannot inspect an external server's response before it arrives.
+
+You need runtime validation for untrusted data.
+
+Later, we'll learn tools and techniques such as:
+- Type guards.
+- Runtime validation.
+- Zod.
+- Safe API request handling.
+This matters enormously in backend development.
+
+TypeScript checks your assumptions about code. Runtime validation checks actual data.*/
