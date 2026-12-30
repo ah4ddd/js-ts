@@ -260,3 +260,21 @@ console.log(add(10, 20));
 function sayHello(name: string): void {
     console.log(`Hello, ${name}`);
 };
+
+// Return type: boolean
+function isAdult(age: number): boolean {
+    return age >= 18;
+}
+
+// Optional parameters
+// The ? makes the parameter optional.
+function sayBye(name: string, age?: number): void {
+    console.log("Bye", name);
+
+    if (age !== undefined) {
+        console.log(age);
+    }
+}
+
+sayBye("Reem");
+sayBye("Eram", 19);
