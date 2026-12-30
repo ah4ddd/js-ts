@@ -210,3 +210,29 @@ const user2: {
     id: 101,
     name: "Ahad"
 };
+
+// Type aliases — giving types a name
+/*Writing the same object structure repeatedly would be annoying.
+
+Imagine your application has 30 functions that work with users.
+
+You don't want to repeatedly write:
+{
+    name: string;
+    age: number;
+    email: string;
+}*/
+
+// Instead, create a type alias.
+type User = {
+    name: string;
+    age: number;
+    email: string;
+};
+
+const user3: User = {
+    name: "Yashi",
+    age: 22,
+    email: "yas@ex.com"
+};
+
