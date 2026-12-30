@@ -299,3 +299,17 @@ function printId(id: number | string): void {
         console.log(id.toFixed(2));
     }
 }
+
+// Literal types — restricting values to specific possibilities
+let direction: "left" | "right" = "left";
+direction = "right";
+console.log(direction);
+
+type OrderStatus = "pending" | "processing" | "shipped" | "delivered";
+
+let orderStatus: OrderStatus = "pending";
+console.log("Order Status:", orderStatus);
+
+orderStatus = "shipped";
+console.log("Order Status:", orderStatus);
+
