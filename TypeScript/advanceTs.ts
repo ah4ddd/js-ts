@@ -125,3 +125,13 @@ function processValue(value: string | number): void {
     }
 }
 
+processValue("Ninety-nine")
+
+// Truthiness narrowing
+function printName(name: string | null): void {
+    if (name) {
+        console.log(name.toUpperCase());
+    }
+}
+
+printName("Zara");
