@@ -158,3 +158,31 @@ function displayUser(user: Admin | Customer): void {
     }
 }
 
+// instanceof narrowing
+class Dog {
+    bark(): void {
+        console.log("Woof!");
+    }
+}
+
+class Cat {
+    meow(): void {
+        console.log("Meow!");
+    }
+}
+
+const cat = new Cat();
+
+// instanceof checks the object's prototype chain at runtime.
+// TypeScript uses the result to narrow the type.
+function makeSound(animal: Dog | Cat): void {
+    if (animal instanceof Dog) {
+        animal.bark();
+    } else {
+        animal.meow();
+    }
+}
+
+makeSound(cat);
+
+//
