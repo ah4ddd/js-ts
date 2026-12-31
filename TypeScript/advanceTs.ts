@@ -59,3 +59,40 @@ console.log(user2);
 // identical business meaning. A database user, authenticated user,
 // and public API user might need separate types even when
 // some properties overlap.
+
+// AccountHolder never mentions User, never uses implements User,
+// and never shares a prototype with it. tsc accepts it because every
+// required property on User (id: number and name: string)
+// exists on AccountHolder with a compatible type.
+interface bankUser {
+    id: number;
+    name: string;
+}
+
+interface AccountHolder {
+    id: number;
+    name: string;
+}
+
+function greet(user: bankUser): string {
+    return `Hello, ${user.name}`;
+}
+
+const holder: AccountHolder = { id: 1, name: "Maya" };
+// VALID: AccountHolder has every property User requires
+console.log(greet(holder));
+
+// Width Subtyping: Extra Properties Are Allowed
+// Think about why that works: greet() only reads user.name.
+// Having username and email sitting on the object in memory cannot break greet()
+const apiPayload = {
+    id: 1,
+    name: "Leanne Graham",
+    username: "Bret",
+    email: "Sincere@april.biz",
+};
+
+// VALID: apiPayload has id and name, plus extra fields
+console.log(greet(apiPayload));
+
+// Type narrowing and type guards
