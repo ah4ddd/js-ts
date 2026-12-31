@@ -135,3 +135,26 @@ function printName(name: string | null): void {
 }
 
 printName("Zara");
+
+// in narrowing
+// Imagine an application supports two types of users:
+type Admin = {
+    name: string;
+    permissions: string[];
+};
+
+type Customer = {
+    name: string;
+    purchasedProducts: number;
+};
+
+// The in operator checks whether a property exists on an object.
+// TypeScript uses that information to narrow the union.
+function displayUser(user: Admin | Customer): void {
+    if ("permissions" in user) {
+        console.log("Admin:", user.permissions);
+    } else {
+        console.log("Customer:", user.purchasedProducts);
+    }
+}
+
