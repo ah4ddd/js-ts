@@ -1,0 +1,61 @@
+// LESSON 28 — Advanced TypeScript
+// Intermediate → Advanced > Backend engineering focus
+
+// Understanding TypeScript's type system
+// Does TypeScript care whether an object was explicitly declared
+// using the User type?
+// Or does it care whether the object's structure satisfies the requirements?
+// This brings us to structural typing.
+
+// Structural typing
+// TypeScript primarily uses structural typing.
+// That means compatibility is determined by the structure of a
+// value rather than simply by the name of its declared type.
+
+// This works. Why? Because employee contains the properties
+// required by User, with compatible types.
+// The names User and Employee are different, but their structures match.
+type User = {
+    name: string;
+    age: number;
+};
+
+type Employee = {
+    name: string;
+    age: number;
+};
+
+const employee: Employee = {
+    name: "John",
+    age: 28
+};
+
+const user: User = employee;
+console.log(user);
+
+// consider: This is allowed. Why?
+// Because employee has at least the properties required by User.
+// Extra properties don't automatically make a value incompatible.
+const employee2 = {
+    name: "Ahad",
+    age: 21,
+    salary: 120000
+};
+
+const user2: User = employee2;
+console.log(user2);
+
+// However, fresh object literals receive additional excess-property check
+// This usually produces an error because salary isn't part of
+// the declared User shape.
+// TypeScript checks structural compatibility, but also
+// performs additional checks in certain contexts to catch likely mistakes.
+
+// You don't necessarily need separate conversion logic
+// just because the type names differ.
+// If their structures are compatible, TypeScript can allow
+// values to flow between them.
+// But be careful: identical structures don't necessarily mean
+// identical business meaning. A database user, authenticated user,
+// and public API user might need separate types even when
+// some properties overlap.
