@@ -96,3 +96,32 @@ const apiPayload = {
 console.log(greet(apiPayload));
 
 // Type narrowing and type guards
+/*You already encountered narrowing in Lesson 27.
+
+Now we're going deeper.
+
+Imagine a function accepts:
+function processValue(value: string | number) {
+    // What can we safely do here?
+}
+
+The variable might be a string or a number.
+You cannot immediately call:
+value.toUpperCase();
+
+Because the value might be a number.
+TypeScript needs evidence.
+That evidence is provided through type narrowing.*/
+
+// typeof narrowing
+// Inside the first branch, the possible type becomes string.
+// Inside the second branch, it becomes number.
+// The compiler understands this from the condition.
+function processValue(value: string | number): void {
+    if (typeof value == "string") {
+        console.log(value.toUpperCase());
+    } else {
+        console.log(value.toFixed(2));
+    }
+}
+
