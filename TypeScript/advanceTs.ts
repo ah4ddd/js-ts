@@ -185,4 +185,48 @@ function makeSound(animal: Dog | Cat): void {
 
 makeSound(cat);
 
-//
+// Custom type guards
+// Now we're getting into more advanced territory.
+// Suppose you receive an unknown value and need to determine
+// whether it's a valid user object.
+// You can write your own type guard.
+
+// Notice this: value is User
+// This is a type predicate.
+// It tells TypeScript:
+// "If this function returns true, treat the supplied value as a User."
+type ForUser = {
+    name: string;
+    age: number;
+};
+
+function isUser(value: unknown): value is ForUser {
+    if (typeof value !== "object" || value === null) {
+        return false;
+    }
+
+    return (
+        "name" in value &&
+        "age" in value &&
+        typeof value.name === "string" &&
+        typeof value.age === "number"
+    );
+}
+
+const input: unknown = {
+    name: "Ahad",
+    age: 21
+};
+
+// Before the check, input is unknown.
+// After the check, TypeScript knows it's a User.
+// This is extremely useful when working with external data.
+// Important: A type predicate is a promise made by the programmer.
+// TypeScript doesn't automatically verify that your custom guard
+// is logically correct. A badly written guard can lie to the compiler.
+if (isUser(input)) {
+    console.log(input.name);
+    console.log(input.age);
+}
+
+// Generics — one of the most important TypeScript concepts
