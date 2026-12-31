@@ -226,14 +226,16 @@ You don't want to repeatedly write:
 // Instead, create a type alias.
 type User = {
     name: string;
+    id: number
     age: number;
     email: string;
     isAdmin: boolean;
-    phone: number;
+    phone?: number | string;
 };
 
 const user3: User = {
     name: "Yashi",
+    id: 104,
     age: 25,
     email: "yas@ex.com",
     isAdmin: false,
@@ -242,11 +244,10 @@ const user3: User = {
 
 const user4: User = {
     name: "Ahad",
+    id: 105,
     age: 21,
     email: "ahad@example.com",
     isAdmin: true,
-    phone: 787890
-
 }
 
 // You can also use the alias in function parameters:
