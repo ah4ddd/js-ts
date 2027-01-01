@@ -318,8 +318,26 @@ const firstName = getFirst(["Ahad", "John", "David"]);
 // objects containing an id?
 // You can constrain the generic.
 // means T must satisfy the required structure
+// The generic can accept additional properties,
+// but the required structure must exist.
 function getId<T extends { id: number }>(item: T): number {
     return item.id;
 }
 
 console.log(getId({ id: 101, name: "Diya" }));
+
+// Multiple generic parameters
+function pair<T, U>(first: T, second: U): [T, U] {
+    return [first, second];
+}
+
+console.log(pair("me", "her"));
+
+// This introduces another concept: tuples.
+// A tuple is an array-like structure with a known type at each position.
+// Unlike an ordinary array, each position has its own specified type.
+const userRecord: [number, string, boolean] = [
+    101,
+    "Ahad",
+    true
+];
