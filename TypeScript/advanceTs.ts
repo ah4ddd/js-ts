@@ -230,3 +230,73 @@ if (isUser(input)) {
 }
 
 // Generics — one of the most important TypeScript concepts
+// Take your JavaScript knowledge of functions.
+// What if you want to preserve the relationship between
+// the input type and output type?
+
+// First generic function
+// T is a type parameter.
+// It represents a type that will be determined when the function is used.
+// The input uses that type.
+// The output uses the same type.
+function identity<T>(value: T): T {
+    return value;
+}
+
+const numberResult = identity<number>(100);
+const stringResult = identity<string>("Bjork");
+console.log(numberResult, stringResult);
+
+// You can also let TypeScript infer the generic type:
+
+// Why generics matter
+/*Imagine you're building a backend API.
+
+You might want a reusable function that wraps data in a standard response format.
+
+Without generics:
+type ApiResponse = {
+    data: any;
+    success: boolean;
+};
+The any makes the response data effectively untyped.
+
+With generics:
+type ApiResponse<T> = {
+    data: T;
+    success: boolean;
+};
+
+Now you can create different response types:
+type User = {
+    id: number;
+    name: string;
+};
+
+type Product = {
+    id: number;
+    title: string;
+    price: number;
+};
+
+const userResponse: ApiResponse<User> = {
+    data: {
+        id: 1,
+        name: "Ahad"
+    },
+    success: true
+};
+
+const productResponse: ApiResponse<Product> = {
+    data: {
+        id: 10,
+        title: "Laptop",
+        price: 60000
+    },
+    success: true
+};
+
+One generic structure. Different data types.
+That's reusable type design.*/
+
+//
