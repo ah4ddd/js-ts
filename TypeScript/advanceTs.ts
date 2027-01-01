@@ -368,9 +368,18 @@ type Account = {
 
 type UserAccount = Users & Account
 
+// The resulting type must satisfy both structures.
 const account: UserAccount = {
     id: 2,
     name: "Rey",
     email: "Rey@example.com",
     isActive: true
 };
+
+// Difference between union and intersection
+// This is important.
+// A | B: value can satisfy A OR B.
+// A & B: value must satisfy A AND B.
+// Don't confuse them.
+
+// Utility types — TypeScript gives you reusable type transformations
