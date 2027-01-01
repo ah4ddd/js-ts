@@ -299,4 +299,17 @@ const productResponse: ApiResponse<Product> = {
 One generic structure. Different data types.
 That's reusable type design.*/
 
-//
+// Generic arrays, TypeScript infers:
+// firstNumber: number | undefined
+// firstName: string | undefined
+// Why include undefined?
+// Because the array might be empty.
+// This is a nice example of how noUncheckedIndexedAccess
+// in your configuration influences the type of indexed access.
+function getFirst<T>(items: T[]): T | undefined {
+    return items[0];
+}
+
+const firstNumber = getFirst([10, 20, 30]);
+const firstName = getFirst(["Ahad", "John", "David"]);
+
