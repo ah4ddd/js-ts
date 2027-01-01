@@ -341,3 +341,36 @@ const userRecord: [number, string, boolean] = [
     "Ahad",
     true
 ];
+
+// Interfaces, intersections and type composition
+interface Users {
+    id: number,
+    name: string
+}
+
+// Admin inherits the properties of User and adds its own property.
+interface Admins extends Users {
+    permissions: string[]
+}
+
+const admin: Admins = {
+    id: 1,
+    name: "Ahad",
+    permissions: ["read", "write", "delete"]
+};
+
+// Intersection types
+// What if you want to combine two existing types?
+type Account = {
+    email: string,
+    isActive: boolean
+}
+
+type UserAccount = Users & Account
+
+const account: UserAccount = {
+    id: 2,
+    name: "Rey",
+    email: "Rey@example.com",
+    isActive: true
+};
