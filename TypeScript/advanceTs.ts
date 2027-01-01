@@ -313,3 +313,13 @@ function getFirst<T>(items: T[]): T | undefined {
 const firstNumber = getFirst([10, 20, 30]);
 const firstName = getFirst(["Ahad", "John", "David"]);
 
+// Generic constraints
+// What if you want a generic function that only accepts
+// objects containing an id?
+// You can constrain the generic.
+// means T must satisfy the required structure
+function getId<T extends { id: number }>(item: T): number {
+    return item.id;
+}
+
+console.log(getId({ id: 101, name: "Diya" }));
